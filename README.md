@@ -6,18 +6,11 @@ Built with **React + TypeScript + Vite + Tailwind CSS** on the front end and **F
 
 ---
 
-## Demo
+## Real-use mode (no demo)
 
-One-click demo account (also shown on the login page):
+Demo mode is **disabled by default** (`DEMO_MODE=false`, `SEED_DEMO_DATA=false`). The running app starts with an empty, real database — register your own account at `/register`.
 
-| Field | Value |
-|---|---|
-| Email | `demo@proofolio.app` |
-| Password | `Demo1234!` |
-| Public portfolio | `/p/aisha-rahman-demo` |
-| Sample data | 7 certificates (incl. workshops & internships), 29 skills, one confirmed resume-ready set |
-
-Demo records are stored under a dedicated `is_demo=True` user with a **Demo** badge in the app. New registrations are normal accounts and start with an empty locker. Sample records are labelled as sample data.
+To enable the sample demo workspace locally (optional): set `DEMO_MODE=true` and `SEED_DEMO_DATA=true` in `backend/.env` and restart. Demo login is `demo@proofolio.app` / `Demo1234!` (shown only when demo mode is on).
 
 ---
 
@@ -108,7 +101,7 @@ Copy-Item .env.example .env           # optional: adjust JWT_SECRET etc.
 uvicorn app.main:app --reload --port 8000
 ```
 
-On first start the database (`backend/proofolio.db`) is created and seeded with the skill taxonomy, career roles, and demo account/data.
+On first start the database (`backend/proofolio.db`) is created and the skill taxonomy/career roles are seeded. No demo user is created unless you enable demo mode in `.env`.
 
 - API docs: http://localhost:8000/docs
 - Health: http://localhost:8000/api/health
@@ -161,7 +154,7 @@ Backend reads `backend/.env` (see `backend/.env.example`):
 | `GEMINI_TIMEOUT_SECONDS` | `30` | Gemini request timeout |
 | `TESSERACT_CMD` | empty | Optional explicit path to the Tesseract binary |
 | `MAX_UPLOAD_MB` | `10` | Upload size limit (mirrored in the UI) |
-| `DEMO_MODE` / `SEED_DEMO_DATA` | `true` / `true` | Enable demo login and seed demo data |
+| `DEMO_MODE` / `SEED_DEMO_DATA` | `false` / `false` | Enable demo login and seed sample demo data (off by default for real use) |
 
 Frontend (`frontend/.env.local`, optional):
 
